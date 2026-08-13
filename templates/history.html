@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Voice History - AI Voice</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================================
+           HISTORY PAGE
+        ========================================= */
+
+        .history-page {
+
+            max-width: 1120px;
+
+            margin: 0 auto;
+
+            padding: 55px 25px 70px;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .history-hero {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            margin-bottom: 35px;
+
+            padding: 42px;
+
+            border-radius: 28px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6578e8,
+                    #7650bd
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(70, 50, 150, 0.22);
+        }
+
+
+        .history-label {
+
+            margin: 0 0 10px;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            opacity: 0.85;
+        }
+
+
+        .history-hero h1 {
+
+            margin: 0 0 10px;
+
+            font-size: 42px;
+
+            line-height: 1.15;
+        }
+
+
+        .history-hero p:last-child {
+
+            margin: 0;
+
+            font-size: 17px;
+
+            opacity: 0.9;
+        }
+
+
+        /* =========================================
+           CREATE BUTTON
+        ========================================= */
+
+        .history-create-btn {
+
+            flex-shrink: 0;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 17px 24px;
+
+            border-radius: 15px;
+
+            background: white;
+
+            color: #6847ff;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 0, 0, 0.12);
+
+            transition: 0.25s;
+        }
+
+
+        .history-create-btn:hover {
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================================
+           SUMMARY
+        ========================================= */
+
+        .history-summary {
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            padding: 22px 25px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            border: 1px solid #eeeaf7;
+
+            box-shadow:
+                0 10px 25px
+                rgba(40, 30, 100, 0.08);
+        }
+
+
+        .history-summary > div {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .summary-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 16px;
+
+            background: #eee9ff;
+
+            font-size: 26px;
+        }
+
+
+        .history-summary strong {
+
+            display: block;
+
+            font-size: 25px;
+
+            color: #17172b;
+        }
+
+
+        .history-summary p {
+
+            margin: 2px 0 0;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           VOICE LIST
+        ========================================= */
+
+        .voice-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 22px;
+        }
+
+
+        /* =========================================
+           VOICE CARD
+        ========================================= */
+
+        .voice-card {
+
+            padding: 28px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            border: 1px solid #eeeaf7;
+
+            box-shadow:
+                0 12px 30px
+                rgba(40, 30, 100, 0.09);
+
+            transition: 0.25s;
+        }
+
+
+        .voice-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 40px
+                rgba(40, 30, 100, 0.15);
+        }
+
+
+        /* =========================================
+           CARD TOP
+        ========================================= */
+
+        .voice-card-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-bottom: 22px;
+
+            border-bottom: 1px solid #eeeaf7;
+        }
+
+
+        .voice-number {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+        }
+
+
+        .voice-music {
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 17px;
+
+            background: #eee9ff;
+
+            font-size: 27px;
+        }
+
+
+        .voice-number h2 {
+
+            margin: 0 0 6px;
+
+            font-size: 20px;
+
+            color: #17172b;
+        }
+
+
+        .voice-language {
+
+            display: inline-flex;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            background: #f0edff;
+
+            color: #6847ff;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .voice-badge {
+
+            padding: 8px 13px;
+
+            border-radius: 20px;
+
+            background: #e6f8ed;
+
+            color: #23834a;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================================
+           TEXT
+        ========================================= */
+
+        .voice-text {
+
+            margin: 22px 0;
+
+            padding: 20px;
+
+            border-radius: 16px;
+
+            background: #f8f7fb;
+
+            border-left: 4px solid #6847ff;
+        }
+
+
+        .voice-text p {
+
+            margin: 0;
+
+            color: #444;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================================
+           AUDIO
+        ========================================= */
+
+        .audio-section {
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            background: #fafafa;
+
+            border: 1px solid #eee;
+        }
+
+
+        .audio-label {
+
+            margin-bottom: 12px;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            color: #555;
+        }
+
+
+        .audio-section audio {
+
+            display: block;
+
+            width: 100%;
+        }
+
+
+        /* =========================================
+           BOTTOM
+        ========================================= */
+
+        .voice-card-bottom {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding-top: 22px;
+        }
+
+
+        .voice-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .voice-date {
+
+            color: #777;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           DOWNLOAD BUTTON
+        ========================================= */
+
+        .history-download {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 13px 18px;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6847ff,
+                    #8138ed
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 8px 18px
+                rgba(104, 71, 255, 0.20);
+
+            transition: 0.2s;
+        }
+
+
+        .history-download:hover {
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           DELETE BUTTON
+        ========================================= */
+
+        .history-delete {
+
+            padding: 13px 18px;
+
+            border: 1px solid #ffd5d5;
+
+            border-radius: 13px;
+
+            background: #fff1f1;
+
+            color: #d32f2f;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .history-delete:hover {
+
+            background: #ffe1e1;
+
+            border-color: #ffbcbc;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           EMPTY HISTORY
+        ========================================= */
+
+        .empty-history {
+
+            padding: 80px 30px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: 28px;
+
+            border: 1px solid #eeeaf7;
+
+            box-shadow:
+                0 15px 35px
+                rgba(40, 30, 100, 0.10);
+        }
+
+
+        .empty-icon {
+
+            width: 90px;
+
+            height: 90px;
+
+            margin: 0 auto 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 25px;
+
+            background: #eee9ff;
+
+            font-size: 42px;
+        }
+
+
+        .empty-history h2 {
+
+            margin: 0 0 10px;
+
+            font-size: 28px;
+        }
+
+
+        .empty-history p {
+
+            max-width: 560px;
+
+            margin: 0 auto 28px;
+
+            color: #777;
+
+            line-height: 1.7;
+        }
+
+
+        .empty-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 15px 22px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6847ff,
+                    #8138ed
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 10px 25px
+                rgba(104, 71, 255, 0.25);
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            background: #202124;
+
+            color: white;
+        }
+
+
+        footer p {
+
+            margin: 5px 0;
+
+            opacity: 0.9;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 750px) {
+
+            .history-page {
+
+                padding:
+                    30px 18px 50px;
+            }
+
+
+            .history-hero {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding: 30px;
+
+                border-radius: 22px;
+            }
+
+
+            .history-hero h1 {
+
+                font-size: 32px;
+            }
+
+
+            .history-create-btn {
+
+                width: 100%;
+
+                box-sizing: border-box;
+            }
+
+
+            .voice-card {
+
+                padding: 22px;
+            }
+
+
+            .voice-card-top {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .voice-badge {
+
+                margin-left: 74px;
+            }
+
+
+            .voice-card-bottom {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .voice-actions {
+
+                width: 100%;
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .history-download,
+            .history-delete {
+
+                width: 100%;
+
+                box-sizing: border-box;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .voice-number h2 {
+
+                font-size: 18px;
+            }
+
+
+            .voice-text {
+
+                padding: 16px;
+            }
+
+
+            .empty-history {
+
+                padding:
+                    60px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+
+        🎙️ AI Voice
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <span>
+            Hi, {{ session.get("username") }} 👋
+        </span>
+
+
+        <a href="/dashboard">
+            📊 Dashboard
+        </a>
+
+
+        <a href="/">
+            🎙️ Generate
+        </a>
+
+
+        <a href="/history">
+            📜 History
+        </a>
+
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     HISTORY PAGE
+========================================== -->
+
+<main class="history-page">
+
+
+    <!-- HERO -->
+
+    <section class="history-hero">
+
+        <div>
+
+            <p class="history-label">
+                🎙️ YOUR ACTIVITY
+            </p>
+
+
+            <h1>
+                🎙️ Voice History
+            </h1>
+
+
+            <p>
+                View and manage your previously
+                generated voices.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/"
+            class="history-create-btn">
+
+            ✨ Generate New Voice
+
+        </a>
+
+    </section>
+
+
+
+    {% if voices %}
+
+
+    <!-- SUMMARY -->
+
+    <div class="history-summary">
+
+        <div>
+
+            <span class="summary-icon">
+                🎵
+            </span>
+
+
+            <div>
+
+                <strong>
+                    {{ voices|length }}
+                </strong>
+
+
+                <p>
+                    Generated Voices
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- VOICE LIST -->
+
+    <section class="voice-list">
+
+
+        {% for voice in voices %}
+
+
+        <article class="voice-card">
+
+
+            <!-- TOP -->
+
+            <div class="voice-card-top">
+
+
+                <div class="voice-number">
+
+                    <span class="voice-music">
+                        🎵
+                    </span>
+
+
+                    <div>
+
+                        <h2>
+                            Voice {{ loop.index }}
+                        </h2>
+
+
+                        <span class="voice-language">
+
+                            🌐
+                            {{ voice.language|upper }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <span class="voice-badge">
+
+                    ✓ AI Generated
+
+                </span>
+
+
+            </div>
+
+
+
+            <!-- TEXT -->
+
+            <div class="voice-text">
+
+                <p>
+                    {{ voice.text_content }}
+                </p>
+
+            </div>
+
+
+
+            <!-- AUDIO -->
+
+            <div class="audio-section">
+
+                <div class="audio-label">
+
+                    🔊 Generated Audio
+
+                </div>
+
+
+                <audio controls>
+
+                    <source
+                        src="{{ url_for('static', filename=voice.audio_file) }}"
+                        type="audio/mpeg">
+
+                    Your browser does not support
+                    audio playback.
+
+                </audio>
+
+            </div>
+
+
+
+            <!-- BOTTOM -->
+
+            <div class="voice-card-bottom">
+
+
+                <span class="voice-date">
+
+                    🕒
+                    {{ voice.created_at }}
+
+                </span>
+
+
+                <div class="voice-actions">
+
+
+                    <!-- DOWNLOAD -->
+
+                    <a
+                        href="{{ url_for('static', filename=voice.audio_file) }}"
+                        download
+                        class="history-download">
+
+                        ⬇️ Download MP3
+
+                    </a>
+
+
+
+                    <!-- DELETE -->
+
+                    <form
+                        action="{{ url_for('delete_voice', voice_id=voice.id) }}"
+                        method="POST"
+                        onsubmit="return confirm('Are you sure you want to delete this voice?');">
+
+
+                        <button
+                            type="submit"
+                            class="history-delete">
+
+                            🗑️ Delete
+
+                        </button>
+
+
+                    </form>
+
+
+                </div>
+
+            </div>
+
+
+        </article>
+
+
+        {% endfor %}
+
+
+    </section>
+
+
+    {% else %}
+
+
+    <!-- EMPTY HISTORY -->
+
+    <section class="empty-history">
+
+
+        <div class="empty-icon">
+            🎙️
+        </div>
+
+
+        <h2>
+            No Voice History Yet
+        </h2>
+
+
+        <p>
+            You haven't generated any voices yet.
+            Create your first AI voice and it will
+            appear here.
+        </p>
+
+
+        <a
+            href="/"
+            class="empty-button">
+
+            🎙️ Generate Your First Voice
+
+        </a>
+
+
+    </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+    <p>
+        © 2026 AI Voice Generator
+    </p>
+
+
+    <p>
+        Python • Flask • MySQL • gTTS
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

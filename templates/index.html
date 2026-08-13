@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Voice Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="nav-logo">
+            🎙️ AI Voice
+        </div>
+
+
+        <div class="nav-links">
+
+            {% if session.get("user_id") %}
+
+                <span>
+                    Hi, {{ session.get("username") }} 👋
+                </span>
+
+                <a href="/dashboard">
+                    📊 Dashboard
+                </a>
+
+                <a href="/history">
+                    📜 History
+                </a>
+
+                <a href="/logout">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="/login">
+                    Login
+                </a>
+
+                <a href="/register">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN PAGE
+    ====================================================== -->
+
+    <main class="generator-page">
+
+
+        <!-- =================================================
+             HERO SECTION
+        ================================================== -->
+
+        <section class="generator-hero">
+
+            <p class="generator-label">
+                ✨ AI POWERED
+            </p>
+
+
+            <h1>
+                Turn Your Text Into Natural Voice
+            </h1>
+
+
+            <p>
+                Create high-quality AI voice from your text
+                in seconds. Choose your language and
+                download your generated audio.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             GENERATOR CARD
+        ================================================== -->
+
+        <section class="generator-card">
+
+
+            <!-- Generator Header -->
+
+            <div class="generator-header">
+
+                <div class="generator-title-icon">
+                    🎙️
+                </div>
+
+
+                <h2>
+                    Generate Voice
+                </h2>
+
+
+                <p>
+                    Convert your text into natural speech
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 GENERATE FORM
+            ================================================== -->
+
+            <form
+                action="/generate"
+                method="POST"
+                id="voiceForm">
+
+
+                <!-- TEXT -->
+
+                <label for="text">
+                    Enter your text
+                </label>
+
+
+                <textarea
+                    id="text"
+                    name="text"
+                    maxlength="1000"
+                    placeholder="Type or paste your text here..."
+                    required></textarea>
+
+
+
+                <!-- CHARACTER COUNTER -->
+
+                <div class="text-info">
+
+                    <span>
+                        Maximum 1000 characters
+                    </span>
+
+                    <span id="charCount">
+                        0 / 1000
+                    </span>
+
+                </div>
+
+
+
+                <!-- LANGUAGE -->
+
+                <label for="language">
+                    🌐 Select Language
+                </label>
+
+
+                <select
+                    id="language"
+                    name="language"
+                    class="language-select">
+
+                    <option value="en">
+                        🇬🇧 English
+                    </option>
+
+                    <option value="ta">
+                        🇮🇳 Tamil
+                    </option>
+
+                    <option value="hi">
+                        🇮🇳 Hindi
+                    </option>
+
+                    <option value="fr">
+                        🇫🇷 French
+                    </option>
+
+                    <option value="es">
+                        🇪🇸 Spanish
+                    </option>
+
+                </select>
+
+
+
+                <!-- GENERATE BUTTON -->
+
+                <button
+                    type="submit"
+                    class="generate-btn"
+                    id="generateButton">
+
+                    🎙️ Generate Voice
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =================================================
+                 GENERATED AUDIO
+            ================================================== -->
+
+            {% if audio_file %}
+
+            <div class="generated-result">
+
+
+                <!-- RESULT HEADER -->
+
+                <div class="result-header">
+
+                    <div class="result-icon">
+                        🎵
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+                            Your Generated Voice
+                        </h2>
+
+
+                        <p>
+                            Your audio is ready to play
+                            and download.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AUDIO PLAYER -->
+
+                <div class="audio-container">
+
+                    <div class="audio-label">
+                        🔊 Generated Audio
+                    </div>
+
+
+                    <audio controls>
+
+                        <source
+                            src="{{ url_for('static', filename=audio_file) }}"
+                            type="audio/mpeg">
+
+                        Your browser does not support
+                        audio playback.
+
+                    </audio>
+
+                </div>
+
+
+
+                <!-- DOWNLOAD BUTTON -->
+
+                <div class="result-actions">
+
+                    <a
+                        href="{{ url_for('static', filename=audio_file) }}"
+                        download
+                        class="download-btn">
+
+                        ⬇️ Download MP3
+
+                    </a>
+
+
+                    <a
+                        href="/"
+                        class="generate-another-btn">
+
+                        ✨ Generate Another Voice
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+            {% endif %}
+
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CLICKABLE FEATURES
+        ================================================== -->
+
+        <section class="features-section">
+
+
+            <!-- MULTIPLE LANGUAGES -->
+
+            <a
+                href="/"
+                class="feature-card feature-link">
+
+                <div class="feature-icon">
+                    🌍
+                </div>
+
+
+                <h3>
+                    Multiple Languages
+                </h3>
+
+
+                <p>
+                    Generate voice in English, Tamil,
+                    Hindi, French and Spanish.
+                </p>
+
+
+                <span class="feature-arrow">
+                    Explore →
+                </span>
+
+            </a>
+
+
+
+            <!-- FAST GENERATION -->
+
+            <a
+                href="/"
+                class="feature-card feature-link">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+
+                <h3>
+                    Fast Generation
+                </h3>
+
+
+                <p>
+                    Convert your text into audio quickly
+                    using AI-powered technology.
+                </p>
+
+
+                <span class="feature-arrow">
+                    Generate →
+                </span>
+
+            </a>
+
+
+
+            <!-- VOICE HISTORY -->
+
+            <a
+                href="/history"
+                class="feature-card feature-link">
+
+                <div class="feature-icon">
+                    📜
+                </div>
+
+
+                <h3>
+                    Voice History
+                </h3>
+
+
+                <p>
+                    Keep track of your previously
+                    generated voice files.
+                </p>
+
+
+                <span class="feature-arrow">
+                    View History →
+                </span>
+
+            </a>
+
+
+
+            <!-- MP3 DOWNLOAD -->
+
+            <a
+                href="/history"
+                class="feature-card feature-link">
+
+                <div class="feature-icon">
+                    ⬇️
+                </div>
+
+
+                <h3>
+                    MP3 Download
+                </h3>
+
+
+                <p>
+                    Download your generated voice
+                    as an MP3 file.
+                </p>
+
+
+                <span class="feature-arrow">
+                    View Downloads →
+                </span>
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 AI Voice Generator
+        </p>
+
+
+        <p>
+            Python • Flask • MySQL • gTTS
+        </p>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         CHARACTER COUNTER
+    ====================================================== -->
+
+    <script>
+
+        const textArea =
+            document.getElementById("text");
+
+        const charCount =
+            document.getElementById("charCount");
+
+
+        if (textArea && charCount) {
+
+            textArea.addEventListener(
+                "input",
+                function () {
+
+                    charCount.textContent =
+                        this.value.length + " / 1000";
+
+                }
+            );
+
+        }
+
+    </script>
+
+
+
+    <!-- =====================================================
+         GENERATE LOADING EFFECT
+    ====================================================== -->
+
+    <script>
+
+        const voiceForm =
+            document.getElementById("voiceForm");
+
+        const generateButton =
+            document.getElementById("generateButton");
+
+
+        if (voiceForm && generateButton) {
+
+            voiceForm.addEventListener(
+                "submit",
+                function () {
+
+                    generateButton.disabled = true;
+
+                    generateButton.innerHTML =
+                        "⏳ Generating Voice...";
+
+                    generateButton.style.opacity =
+                        "0.75";
+
+                    generateButton.style.cursor =
+                        "not-allowed";
+
+                }
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

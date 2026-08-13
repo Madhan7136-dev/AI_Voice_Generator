@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - AI Voice Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =========================================
+           LOGIN PAGE
+        ========================================= */
+
+        .login-page {
+
+            min-height: calc(100vh - 82px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 55px 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+        }
+
+
+        /* =========================================
+           LOGIN CARD
+        ========================================= */
+
+        .login-card {
+
+            width: 100%;
+
+            max-width: 470px;
+
+            padding: 42px;
+
+            background: white;
+
+            border-radius: 28px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(30, 20, 80, 0.25);
+
+            text-align: center;
+        }
+
+
+        /* =========================================
+           ICON
+        ========================================= */
+
+        .login-icon {
+
+            width: 78px;
+
+            height: 78px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 23px;
+
+            background: #eee9ff;
+
+            font-size: 38px;
+
+            box-shadow:
+                0 10px 25px
+                rgba(104, 71, 255, 0.12);
+        }
+
+
+        /* =========================================
+           TITLE
+        ========================================= */
+
+        .login-card h1 {
+
+            margin: 0 0 9px;
+
+            color: #151527;
+
+            font-size: 32px;
+        }
+
+
+        .login-subtitle {
+
+            margin: 0 0 28px;
+
+            color: #777;
+
+            font-size: 15px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================================
+           ERROR
+        ========================================= */
+
+        .login-error {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 22px;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            background: #fff0f0;
+
+            border: 1px solid #ffd2d2;
+
+            color: #c62828;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .login-form {
+
+            text-align: left;
+        }
+
+
+        .login-form label {
+
+            display: block;
+
+            margin: 18px 0 8px;
+
+            color: #272738;
+
+            font-size: 14px;
+
+            font-weight: 800;
+        }
+
+
+        .login-form input {
+
+            width: 100%;
+
+            height: 54px;
+
+            box-sizing: border-box;
+
+            padding: 0 16px;
+
+            border: 2px solid #e5e2eb;
+
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            color: #17172b;
+
+            font-size: 15px;
+
+            transition: 0.2s;
+        }
+
+
+        .login-form input:focus {
+
+            border-color: #6847ff;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(104, 71, 255, 0.09);
+        }
+
+
+        .login-form input::placeholder {
+
+            color: #aaa;
+        }
+
+
+        /* =========================================
+           PASSWORD
+        ========================================= */
+
+        .login-password-box {
+
+            position: relative;
+        }
+
+
+        .login-password-box input {
+
+            padding-right: 55px;
+        }
+
+
+        .login-show-password {
+
+            position: absolute;
+
+            top: 50%;
+
+            right: 7px;
+
+            transform: translateY(-50%);
+
+            width: 42px;
+
+            height: 42px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 19px;
+        }
+
+
+        .login-show-password:hover {
+
+            background: #f2efff;
+        }
+
+
+        /* =========================================
+           LOGIN BUTTON
+        ========================================= */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 56px;
+
+            margin-top: 28px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6847ff,
+                    #8138ed
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px
+                rgba(104, 71, 255, 0.25);
+
+            transition: 0.2s;
+        }
+
+
+        .login-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(104, 71, 255, 0.32);
+        }
+
+
+        /* =========================================
+           REGISTER LINK
+        ========================================= */
+
+        .login-register {
+
+            margin-top: 25px;
+
+            padding-top: 22px;
+
+            border-top: 1px solid #eee;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        .login-register a {
+
+            color: #6847ff;
+
+            font-weight: 800;
+
+            text-decoration: none;
+        }
+
+
+        .login-register a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           HOME LINK
+        ========================================= */
+
+        .login-home {
+
+            display: inline-flex;
+
+            margin-top: 18px;
+
+            color: #888;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .login-home:hover {
+
+            color: #6847ff;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .login-page {
+
+                padding: 35px 16px;
+            }
+
+
+            .login-card {
+
+                padding: 30px 22px;
+
+                border-radius: 22px;
+            }
+
+
+            .login-card h1 {
+
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================== -->
+
+<nav class="navbar">
+
+
+    <div class="nav-logo">
+
+        🎙️ AI Voice
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            🏠 Home
+        </a>
+
+
+        <a href="{{ url_for('register') }}">
+            📝 Register
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     LOGIN
+========================================== -->
+
+<main class="login-page">
+
+
+    <section class="login-card">
+
+
+        <!-- ICON -->
+
+        <div class="login-icon">
+
+            🎙️
+
+        </div>
+
+
+
+        <!-- TITLE -->
+
+        <h1>
+
+            Welcome Back 👋
+
+        </h1>
+
+
+        <p class="login-subtitle">
+
+            Login to continue using
+            AI Voice Generator
+
+        </p>
+
+
+
+        <!-- ERROR -->
+
+        {% if error %}
+
+        <div class="login-error">
+
+            ⚠️
+
+            <span>
+                {{ error }}
+            </span>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- FORM -->
+
+        <form
+            action="{{ url_for('login') }}"
+            method="POST"
+            class="login-form">
+
+
+            <!-- EMAIL -->
+
+            <label for="email">
+
+                📧 Email Address
+
+            </label>
+
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+
+
+            <!-- PASSWORD -->
+
+            <label for="password">
+
+                🔒 Password
+
+            </label>
+
+
+            <div class="login-password-box">
+
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <button
+                    type="button"
+                    class="login-show-password"
+                    onclick="toggleLoginPassword()"
+                    aria-label="Show password">
+
+                    👁️
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- LOGIN -->
+
+            <button
+                type="submit"
+                class="login-button">
+
+                🔐 Login
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- REGISTER -->
+
+        <div class="login-register">
+
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+
+                Create Account
+
+            </a>
+
+        </div>
+
+
+
+        <!-- HOME -->
+
+        <a
+            href="{{ url_for('home') }}"
+            class="login-home">
+
+            ← Back to Home
+
+        </a>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+    <p>
+        © 2026 AI Voice Generator
+    </p>
+
+    <p>
+        Python • Flask • MySQL • gTTS
+    </p>
+
+</footer>
+
+
+
+<!-- =========================================
+     PASSWORD SCRIPT
+========================================== -->
+
+<script>
+
+function toggleLoginPassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(
+            ".login-show-password"
+        );
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        button.textContent = "🙈";
+
+    }
+
+    else {
+
+        password.type = "password";
+
+        button.textContent = "👁️";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
